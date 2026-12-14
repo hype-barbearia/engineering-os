@@ -118,7 +118,7 @@ deploy (skill `devops`) e trocar o passo provisório do `deploy.yml`.
 | R4 | Free sem backup baixável | produção em Pro; `pg_dump` agendado opcional |
 | R5 | GitHub Free sem aprovação de Environments em repo privado | deploy manual com confirmação e portões (ADR-0004) |
 | R6 | Drizzle 1.0 e TypeScript 7 vão exigir migração | versões travadas; migrar via ADR |
-| R7 | Docker não instalado nesta máquina | necessário para `supabase start` e integração local |
+| R7 | Login não funciona dentro do container local (`docker compose`) | o servidor no container não alcança o Supabase Auth do host; teste login com `npm run dev` ou `npm start` |
 | R8 | Manutenção do próprio OS | template com CI próprio; revisão trimestral |
 
 ## Estrutura

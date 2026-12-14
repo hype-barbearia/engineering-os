@@ -35,6 +35,8 @@ shadcn com Base UI usa a prop `render` (não `asChild`):
 - react-hook-form + `zodResolver` com o **mesmo schema** que o servidor usa.
 - Server Action retorna `ActionResult`; erros de campo voltam em `fieldErrors` e vão para `setError`.
 - Botão desabilitado e com texto de progresso durante o envio.
+- Envio por `onSubmit` (react-hook-form ou `event.preventDefault()`), não `<form action={fn}>`: a
+  action do React limpa o formulário ao terminar, e depois de um erro o usuário redigita tudo.
 
 ## Acessibilidade (obrigatória)
 

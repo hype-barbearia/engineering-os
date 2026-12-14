@@ -65,6 +65,8 @@ CSP de scripts com nonce quando houver scripts de terceiros.
 
 - pino em JSON com redaction (senha, token, cookie, CPF, cartão).
 - Não logar corpo de requisição inteiro.
+- `logging: { serverFunctions: false }` no `next.config`: em dev o Next imprime os argumentos de
+  cada Server Action no terminal, senhas incluídas.
 - LGPD: registrar em `docs/produto.md` quais dados pessoais existem, por quê e por quanto tempo.
 
 ## Dependências
