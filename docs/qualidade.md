@@ -40,6 +40,6 @@ regra crítica sem teste = não está pronto.
 | Quando | O quê |
 |---|---|
 | Depois de editar `.ts/.tsx/...` | Prettier + ESLint no arquivo |
-| Ao terminar a resposta | `tsc --noEmit` se houve mudança em TypeScript |
+| Ao terminar a resposta | `next typegen` + `tsc --noEmit` se houve mudança em TypeScript |
 
 Testes completos rodam na definição de pronto e no CI, não em hook (lento demais).

@@ -17,6 +17,10 @@ root="$(eos_project_root "$cwd")" || exit 0
 changed="$(git -C "$root" status --porcelain -- '*.ts' '*.tsx' 2>/dev/null | head -1)"
 [ -z "$changed" ] && exit 0
 
+# Projetos Next: gera os tipos de rota (LayoutProps, PageProps) antes, senão o tsc acusa falso erro.
+if [ -x "$root/node_modules/.bin/next" ]; then
+  (cd "$root" && node_modules/.bin/next typegen >/dev/null 2>&1) || true
+fi
 out="$(cd "$root" && node_modules/.bin/tsc --noEmit --pretty false 2>&1 || true)"
 if printf '%s' "$out" | grep -q 'error TS'; then
   out="$(printf '%s' "$out" | grep 'error TS' | head -30)"
